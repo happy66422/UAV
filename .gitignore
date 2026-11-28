@@ -1,0 +1,16 @@
+# Python 缓存与本地虚拟环境
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 平台运行时生成
+logs/
+runs/
+
+# 本地编辑器配置
+.idea/
+*.iml
+
+# 打包产物
+*.zip

@@ -1,0 +1,33 @@
+{
+  "implementation_checks": 22,
+  "cross_method_checks": [
+    "P2_N3_M60_k2_R1",
+    "P3_N6_M30_k1_R0",
+    "P4_N4_M30_k1_R1"
+  ],
+  "browser": {
+    "engine": "Microsoft Edge / Playwright",
+    "javascript_errors": 0,
+    "fault_pause": true,
+    "snapshot_rows": 4,
+    "commit_and_finish_coverage": 1.0,
+    "mobile_width_390_no_overflow": true,
+    "additional_UI_scenarios": [
+      "N5_k2_P1_multi_region_loose",
+      "N1_no_fault_P0"
+    ]
+  },
+  "portable_engine_without_original_E1": {
+    "pass": true,
+    "method": "P0",
+    "policy": "R1",
+    "N": 4,
+    "fault_count": 1
+  },
+  "startup_cmd": {
+    "pass": true,
+    "health_endpoint": true,
+    "version_metadata": true
+  },
+  "scope": "Implementation acceptance only; not R2/R3 research benchmarks"
+}

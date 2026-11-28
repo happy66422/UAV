@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>无人机协同仿真平台</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="topbar"><div class="brand"><span class="brandmark">U</span><div>无人机协同仿真平台<small>Coverage Planning & Mission Recovery</small></div></div><span class="local-tag" id="connection">正在连接本地引擎</span></header>
+<div class="workspace">
+<aside class="sidebar"><div class="sidebar-title"><h2>实验设置</h2><span>PARAMETERS</span></div>
+<form id="settings">
+<label class="field">研究场景<select id="chapter"><option value="4">第四章 · 故障冻结与恢复</option><option value="3">第三章 · 覆盖规划与回充</option></select></label>
+<section><h3><span>01</span>作业场景</h3><div class="field-grid"><label class="field">无人机数量<input id="N" type="number" min="1" max="8" value="4" required></label><label class="field">覆盖条带数<select id="M"><option>30</option><option>60</option></select></label></div>
+<label class="field">区域类型<select id="shape"><option value="L_shape">L形区域</option><option value="rectangle">矩形区域</option><option value="multi_region">分离多区域</option></select></label>
+<label class="field">能量条件<select id="energy"><option value="tight">紧能量 · 单架次容量较小</option><option value="loose">松能量 · 单架次容量较大</option></select></label></section>
+<section><h3><span>02</span>初始规划</h3><label class="field">规划方法<select id="method"><option value="P0">P0 · 邻近贪心基线</option><option value="P1">P1 · 无调度反馈搜索</option><option value="P2">P2 · 调度反馈搜索</option><option value="P3">P3 · 反馈与末架次排序</option><option value="P4" selected>P4 · 三阶段协同优化</option></select></label>
+<div class="field-grid"><label class="field">计算预算 / 秒<input id="budget" type="number" min="1" max="15" value="3" required></label><label class="field">随机种子<input id="seed" type="number" min="0" max="999" value="0" required></label></div></section>
+<section id="fault-settings"><h3><span>03</span>故障与恢复</h3><label class="field">故障无人机数量<input id="fault-count" type="number" min="0" max="3" value="1" required></label><div id="uav-choices" class="uav-choices" aria-label="选择故障无人机"></div>
+<label class="field">故障时刻 <span id="ratio-value">原计划进度 35%</span><input type="range" id="fault-ratio" min="0" max="100" step="1" value="35"></label>
+<label class="field">恢复策略<select id="policy"><option value="R1">R1 · 既有架次尾部插入与回退</option><option value="R0">R0 · 保留原任务后新增接管</option></select></label><p class="hint">当前飞行段、当前条带或充电段的剩余部分受到保护。健康机原任务归属、方向和顺序保留。</p><p class="extension" id="extension" hidden>多机同时故障为平台扩展演示，超出第四章单机主实验范围。</p></section>
+<button class="primary generate" id="generate" type="submit">生成计划并仿真 <span>→</span></button><p id="job-status" class="hint" role="status">参数改变后，点击按钮重新计算。</p>
+</form></aside>
+<main>
+<div class="page-heading"><div><span class="eyebrow">MISSION LAB</span><h1>覆盖规划与故障恢复</h1><p id="run-title">从任务分配到状态冻结，观察每一次决策如何影响执行。</p></div><button class="secondary" id="export" disabled>导出本次记录</button></div>
+<div id="error" class="error" role="alert" hidden></div>
+<div class="metrics"><div class="metric"><span>原计划完工</span><strong id="base-time">—</strong><small id="base-sorties">等待生成任务</small></div><div class="metric"><span>故障恢复完工</span><strong id="recovery-time">—</strong><small id="delay">保留真实执行状态</small></div><div class="metric"><span>接管新增架次</span><strong id="new-sorties">—</strong><small id="inserted">优先使用既有容量</small></div><div class="metric"><span>计划可行性校验</span><strong id="validation" class="validation">—</strong><small>覆盖 · 能量 · 冻结前缀 · 返航</small></div></div>
+<section class="visual-panel"><div class="panel-heading"><div><h2>任务空间</h2><span id="scene-meta">归一化二维平面</span></div><div class="segmented" role="group" aria-label="执行分支"><button id="scenario" class="selected" type="button">执行分支</button><button id="baseline" type="button">无故障原计划</button></div></div>
+<div class="canvas-wrap"><canvas id="map" role="img" aria-label="任务区域、无人机当前位置、覆盖进度与故障位置"></canvas><div class="map-badge" id="map-state">等待计算</div><div id="map-empty" class="empty">正在准备仿真场景…</div></div>
+<div class="playback"><button id="play" class="primary" disabled>播放</button><button id="restart" class="icon-button" aria-label="回到起点" disabled>↺</button><span id="clock" class="clock">0.0 s</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="仿真进度" disabled><select id="speed" aria-label="播放速度"><option value="1">1×</option><option value="5">5×</option><option value="10" selected>10×</option><option value="20">20×</option><option value="40">40×</option></select><span id="coverage" class="coverage">覆盖 0%</span></div>
+<div class="legend"><span><i class="line solid"></i>已覆盖</span><span><i class="line faint"></i>待执行</span><span><i class="line dashed"></i>已飞转场</span><span><i class="fault-symbol">×</i>故障退出</span><span>坐标、能量采用归一化单位</span></div></section>
+<div class="bottom-grid"><section class="panel fleet-panel"><div class="panel-heading"><h2>机群状态</h2><span id="healthy-count">—</span></div><div id="fleet" class="fleet"></div></section><section class="panel"><div class="panel-heading"><h2>执行时间轴</h2><span>斜纹：回充</span></div><canvas id="gantt" role="img" aria-label="飞行、回充、故障及当前时刻时间轴"></canvas><div id="event-feed" class="event-feed">完成计算后显示执行事件。</div></section></div>
+<section id="freeze-panel" class="freeze-panel" hidden><div class="freeze-heading"><div><span class="eyebrow">STATE SNAPSHOT</span><h2>故障已确认 · 当前执行前缀已冻结</h2></div><span id="snapshot-time"></span></div><p id="snapshot-summary"></p><div class="snapshot-table"><table><thead><tr><th>机体</th><th>位置</th><th>物理电量</th><th>当前动作</th><th>保护至</th></tr></thead><tbody id="snapshot-body"></tbody></table></div><div class="freeze-bottom"><p id="replan-info"></p><button id="commit" class="primary">提交恢复计划并继续 →</button></div></section>
+<footer><span id="scope">R0、受限R1已接入；R2自适应搜索和R3尾段迁移尚未实现。</span><span>同步快照提交 · 计算耗时独立统计 · 非三维飞行动力学</span></footer>
+</main></div><script src="/app.js"></script></body></html>

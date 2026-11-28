@@ -1,0 +1,78 @@
+[
+  {
+    "config": {
+      "N": 3,
+      "M": 60,
+      "shape": "rectangle",
+      "method": "P2",
+      "fault_count": 2,
+      "fault_ratio": 60,
+      "policy": "R1",
+      "budget": 1
+    },
+    "metrics": {
+      "T_max": 1702.3606915793976,
+      "H": 1692.0800109752665,
+      "new_sorties": 3,
+      "inserted_tasks": 0,
+      "residual_tasks": 11,
+      "wall_s": 0.002661400008946657,
+      "coverage_complete": true,
+      "energy_safe": true,
+      "prefix_unchanged": true,
+      "healthy_return_complete": true,
+      "analytic_match": true
+    }
+  },
+  {
+    "config": {
+      "N": 6,
+      "M": 30,
+      "shape": "multi_region",
+      "method": "P3",
+      "energy": "loose",
+      "fault_count": 1,
+      "fault_ratio": 40,
+      "policy": "R0",
+      "budget": 1
+    },
+    "metrics": {
+      "T_max": 254.85343413782175,
+      "H": 632.8450492750577,
+      "new_sorties": 1,
+      "inserted_tasks": 0,
+      "residual_tasks": 2,
+      "wall_s": 0.0016251000051852316,
+      "coverage_complete": true,
+      "energy_safe": true,
+      "prefix_unchanged": true,
+      "healthy_return_complete": true,
+      "analytic_match": true
+    }
+  },
+  {
+    "config": {
+      "N": 4,
+      "M": 30,
+      "shape": "L_shape",
+      "method": "P4",
+      "fault_count": 1,
+      "fault_ratio": 35,
+      "policy": "R1",
+      "budget": 1
+    },
+    "metrics": {
+      "T_max": 456.39353774191414,
+      "H": 707.6616727348138,
+      "new_sorties": 2,
+      "inserted_tasks": 0,
+      "residual_tasks": 5,
+      "wall_s": 0.005011799978092313,
+      "coverage_complete": true,
+      "energy_safe": true,
+      "prefix_unchanged": true,
+      "healthy_return_complete": true,
+      "analytic_match": true
+    }
+  }
+]

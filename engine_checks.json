@@ -1,0 +1,28 @@
+{
+  "passed": 22,
+  "checks": [
+    "R0_outbound",
+    "R1_outbound",
+    "R0_cover",
+    "R1_cover",
+    "R0_transfer",
+    "R1_transfer",
+    "R0_return",
+    "R1_return",
+    "R0_charge",
+    "R1_charge",
+    "boundary_0.000",
+    "boundary_275.099",
+    "boundary_343.873",
+    "fleet_2_fail_1",
+    "fleet_4_fail_2",
+    "fleet_6_fail_3",
+    "fleet_1_fail_0",
+    "late_rectangle",
+    "late_multi_region",
+    "all_failed_rejected",
+    "idle_UAV_wait_and_charge_emitted_by_SimPy_not_retroactive",
+    "eight_UAVs_seven_failures"
+  ],
+  "scope": "implementation checks for R0 and restricted tail-insertion R1, not thesis performance experiment"
+}
